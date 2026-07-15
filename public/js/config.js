@@ -3,8 +3,8 @@
   Dates use ISO format: YYYY-MM-DDTHH:mm:ss+05:30
 */
 window.INVITATION_CONFIG = {
-  familyName: "The Yadav Family",
-  familyNameMarathi: "यादव परिवार",
+  familyName: "The Vasani Family",
+  familyNameMarathi: "Vasani Family",
   eyebrow: "श्री गणेशाय नमः",
   title: "Ganpati Bappa is Coming Home",
   titleMarathi: "आमच्या घरी बाप्पाचे आगमन",
@@ -21,9 +21,9 @@ window.INVITATION_CONFIG = {
   venueAddress: "Mira Road East, Maharashtra",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Mira+Road+East+Maharashtra",
 
-  contactName: "Yadav Family",
-  whatsappNumber: "", // Add country code without +, example: 919876543210
-  instagramUrl: "",
+  contactName: "Vasani Family",
+  whatsappNumber: "919082504631", // Add country code without +, example: 919876543210
+  instagramUrl: "https://www.instagram.com/ladka_mumbai_cha/",
 
   schedule: [
     { time: "09:00 AM", title: "Morning Aarti", icon: "दीप" },
