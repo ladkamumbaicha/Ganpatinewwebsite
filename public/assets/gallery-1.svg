@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1100">
+  <defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#2c0310"/><stop offset=".6" stop-color="#7f0b27"/><stop offset="1" stop-color="#dc8b1a"/></linearGradient><radialGradient id="s"><stop stop-color="#fff1ad"/><stop offset=".5" stop-color="#e5a52b"/><stop offset="1" stop-color="#e5a52b" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="1100" fill="url(#b)"/>
+  <circle cx="400" cy="425" r="260" fill="url(#s)" opacity=".8"/>
+  <g fill="none" stroke="#f3c969" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 184c-79 0-137 60-137 136 0 72 55 111 114 111"/>
+    <path d="M400 184c79 0 137 60 137 136 0 72-55 111-114 111"/>
+    <path d="M400 310v286c0 70 93 80 103 15 8-48-27-74-61-74"/>
+    <path d="M332 455c-77 33-113 113-90 188 18 59 67 98 123 109"/>
+    <path d="M468 455c77 33 113 113 90 188-18 59-67 98-123 109"/>
+    <path d="M304 826c61 45 131 54 192 0"/>
+  </g>
+  <g fill="#f2bd4d"><circle cx="345" cy="368" r="8"/><circle cx="455" cy="368" r="8"/></g>
+  <g fill="#f5cd71" opacity=".9"><circle cx="80" cy="85" r="13"/><circle cx="160" cy="55" r="9"/><circle cx="720" cy="90" r="13"/><circle cx="650" cy="55" r="9"/></g>
+  <text x="400" y="990" text-anchor="middle" fill="#fff4d7" font-size="42" font-family="Georgia,serif">Ganpati Bappa Morya</text>
+</svg>

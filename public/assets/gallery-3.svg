@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650">
+  <rect width="900" height="650" fill="#36030c"/>
+  <g fill="#eaa528">
+    <circle cx="100" cy="100" r="36"/><circle cx="175" cy="70" r="26"/><circle cx="245" cy="115" r="34"/><circle cx="320" cy="68" r="28"/><circle cx="395" cy="105" r="35"/><circle cx="475" cy="65" r="25"/><circle cx="550" cy="110" r="34"/><circle cx="630" cy="72" r="29"/><circle cx="710" cy="108" r="35"/><circle cx="790" cy="72" r="28"/>
+  </g>
+  <g fill="none" stroke="#efc56d" stroke-width="4" opacity=".75">
+    <path d="M450 170v310"/><circle cx="450" cy="326" r="120"/><circle cx="450" cy="326" r="82"/><path d="M330 326h240M450 206v240M365 241l170 170M535 241L365 411"/>
+  </g>
+  <text x="450" y="350" text-anchor="middle" fill="#fff1c4" font-size="75" font-family="serif">ॐ</text>
+  <text x="450" y="555" text-anchor="middle" fill="#efc56d" font-size="48" font-family="Georgia,serif">Flowers of Devotion</text>
+</svg>
