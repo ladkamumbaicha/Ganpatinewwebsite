@@ -44,6 +44,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   overflow-x: hidden;
+  overflow-x: clip;
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -746,6 +747,9 @@ img { display: block; max-width: 100%; -webkit-user-drag: none; user-drag: none;
 
 .marquee-track {
   display: inline-block;
+  /* Generous line box so Devanagari ascenders/matras are never
+     clipped by the marquee's overflow:hidden on any device */
+  line-height: 2.1;
   animation: marquee 28s linear infinite;
 }
 
@@ -1427,6 +1431,9 @@ section h2 {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
+  /* Cap the track to the container — decorative/wide children can never
+     inflate it past the screen (fixes right-edge clipping on phones) */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
   padding: 130px 20px;
@@ -1444,11 +1451,17 @@ section h2 {
   pointer-events: none;
 }
 
+/* Decorative mandala — out of flow so it can NEVER inflate the grid
+   track (that was pushing the closing text off-screen on phones).
+   Centered via inset+margin (no transform — slowSpin owns transform). */
 .mandala {
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: min(110vw, 900px);
   height: min(110vw, 900px);
-  grid-area: 1 / 1;
   border-radius: 50%;
+  pointer-events: none;
   background: repeating-radial-gradient(circle, rgba(230, 180, 95, 0.05) 0 14px, transparent 14px 40px);
   opacity: .5;
   z-index: 0;
@@ -1798,6 +1811,11 @@ section[id] { scroll-margin-top: 90px; }
   .map-badge { font-size: 9.5px; }
 
   .gallery-item figcaption { font-size: 13px; }
+
+  .closing { padding: 96px 14px; }
+  .closing-content .devotional { font-size: 18px; margin-bottom: 20px; }
+  .closing-content img { width: min(140px, 38vw); margin-bottom: 20px; }
+  .closing-family { margin-top: 28px; font-size: 19px; }
 
   .footer-links { gap: 10px; }
   .footer-links a { font-size: 10.5px; }
