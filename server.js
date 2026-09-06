@@ -69,6 +69,39 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // GET /api/photos — lists image files in public/assets/photos.
+  // Drop your JPG/PNG photos in that folder and they appear in the
+  // gallery automatically (sorted 1.jpg, 2.jpg, … 10.jpg).
+  if ((req.url || '').split('?')[0] === '/api/photos') {
+    const photosDir = path.join(PUBLIC_DIR, 'assets', 'photos');
+    const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif']);
+    let files = [];
+    try {
+      files = fs
+        .readdirSync(photosDir, { withFileTypes: true })
+        .filter(
+          (entry) =>
+            entry.isFile() &&
+            !entry.name.startsWith('.') &&
+            imageExtensions.has(path.extname(entry.name).toLowerCase())
+        )
+        .map((entry) => entry.name)
+        .sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+        );
+    } catch {
+      /* folder missing or unreadable → empty list, site keeps placeholder art */
+    }
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-cache',
+    });
+    res.end(
+      JSON.stringify(files.map((name) => `/assets/photos/${encodeURIComponent(name)}`))
+    );
+    return;
+  }
+
   const pathname = decodeURIComponent((req.url || '/').split('?')[0]);
   const requested = pathname === '/' ? '/index.html' : pathname;
   const normalized = path.normalize(requested).replace(/^(\.\.(\/|\\|$))+/, '');

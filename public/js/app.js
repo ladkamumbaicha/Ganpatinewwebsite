@@ -242,6 +242,58 @@ const observer = new IntersectionObserver(
 $$(".reveal").forEach(el => observer.observe(el));
 
 /* ============================================================
+   GALLERY PHOTOS
+   Drop your own JPG/PNG files into  public/assets/photos/
+   (name them 1.jpg, 2.jpg, 3.jpg… to control the order).
+   They are loaded automatically; if the folder is empty the
+   built-in placeholder artwork stays.
+============================================================ */
+
+async function loadGalleryPhotos() {
+  const grid = $(".gallery-grid");
+  if (!grid) return;
+
+  let photos = [];
+  try {
+    const response = await fetch("/api/photos", { headers: { Accept: "application/json" } });
+    if (response.ok) photos = await response.json();
+  } catch {
+    return; /* offline / static host → keep placeholders */
+  }
+
+  if (!Array.isArray(photos) || photos.length === 0) return;
+
+  grid.innerHTML = "";
+
+  photos.forEach((src, index) => {
+    const figure = document.createElement("figure");
+    figure.className = "gallery-item reveal";
+    /* 6-cell rhythm per 2-row band on desktop: tall, s, s, wide, s, s */
+    if (index % 6 === 0) figure.classList.add("tall");
+    if (index % 6 === 3) figure.classList.add("wide");
+
+    const fileName = decodeURIComponent(src.split("/").pop()).replace(/\.[^.]+$/, "");
+    let caption = fileName.replace(/[-_]+/g, " ").trim();
+    if (!caption || /^\d+$/.test(caption)) caption = `Darshan ${index + 1}`;
+    caption = caption.charAt(0).toUpperCase() + caption.slice(1);
+
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = caption;
+    img.loading = "lazy";
+    img.decoding = "async";
+
+    const figcaption = document.createElement("figcaption");
+    figcaption.textContent = caption;
+
+    figure.append(img, figcaption);
+    grid.appendChild(figure);
+  });
+
+  $$(".gallery-item", grid).forEach(el => observer.observe(el));
+}
+
+/* ============================================================
    SHARE INVITATION
 ============================================================ */
 
@@ -352,6 +404,7 @@ window.addEventListener("load", () => {
   }, 700);
 
   loadInvitation(selectedType);
+  loadGalleryPhotos();
 });
 
 })();

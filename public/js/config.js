@@ -109,7 +109,7 @@ window.INVITATION_CONFIG = {
       "https://www.google.com/maps/place/Shanti+Nagar+Mira+Road+Maharashtra/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
     mapEmbedUrl:
-      "https://www.google.com/maps/place/Shanti+Nagar+Mira+Road+Maharashtra/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
+      "https://www.google.com/maps/place/Shanti+Nagar+Mira+Road+Maharashtra&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
     contactName: "DAKSH VASANI",
 
