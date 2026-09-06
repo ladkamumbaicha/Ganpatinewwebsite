@@ -1125,6 +1125,7 @@ section h2 {
 .secondary-action {
   min-height: 52px;
   padding: 0 26px;
+  white-space: nowrap;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
@@ -1160,6 +1161,17 @@ section h2 {
   transform: translateY(-3px);
   border-color: rgba(249, 221, 153, 0.7);
   background: rgba(56, 5, 15, 0.65);
+}
+
+.primary-action:focus-visible,
+.secondary-action:focus-visible {
+  outline: 2px solid rgba(249, 221, 153, 0.9);
+  outline-offset: 3px;
+}
+
+.primary-action:active,
+.secondary-action:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* ============================================================
@@ -1491,10 +1503,19 @@ section h2 {
 
 .closing-actions {
   display: flex;
-  gap: 14px;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
   margin-top: 34px;
+}
+
+/* Equal-width, perfectly aligned Share / RSVP boxes */
+.closing-actions > * {
+  flex: 1 1 200px;
+  min-width: min(210px, 100%);
+  max-width: 300px;
+  cursor: pointer;
 }
 
 .closing-family {
@@ -1733,10 +1754,11 @@ section[id] { scroll-margin-top: 90px; }
   .map-frame { min-height: 280px; max-height: 440px; aspect-ratio: 1 / 1; }
   .map-buttons,
   .action-row,
-  .closing-actions { flex-direction: column; }
+  .closing-actions { flex-direction: column; align-items: stretch; }
   .map-buttons > *,
   .action-row > *,
   .closing-actions > * { width: 100%; }
+  .closing-actions > * { flex: 0 0 auto; max-width: none; min-width: 0; }
 
   .closing { padding: 110px 16px; }
   .closing-content h2 { font-size: clamp(27px, 7.4vw, 38px); }
