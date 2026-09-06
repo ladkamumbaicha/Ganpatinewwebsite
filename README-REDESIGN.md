@@ -14,7 +14,7 @@ Open `public/js/config.js` and edit the `home` / `mandal` blocks:
 Kept at `public/assets/ganpati-song.mp3` (also `public/ganpati-song.mp3`).
 
 ## Design
-- Gilded welcome card with toran and Home/Mandal selection
+- Gilded welcome card with toran — opens the single default invitation from `config.js` (no Home/Mandal chooser)
 - Hero Ganesha mandala with rotating rings, toran leaves and flickering diyas
 - "गणपती बाप्पा मोरया" marquee ribbon
 - Editorial numbered sections — Invitation, Countdown, Details, Schedule, Gallery, Maps, Closing

@@ -19,12 +19,13 @@ Open `public/js/config.js` and edit either the `home` or `mandal` block:
 - invitation messages (English + Marathi)
 
 ## Design
-- Tap-to-open gilded welcome card with toran, Home/Mandal selection
+- Tap-to-open gilded welcome card with toran (single default invitation — no Home/Mandal chooser)
 - Hero with glowing Ganesha mandala, rotating rings, swaying toran and flickering diyas
 - "गणपती बाप्पा मोरया" marquee ribbon
 - Editorial numbered sections (Invitation → Countdown → Details → Schedule → Gallery → Maps → Closing)
 - Old-gold serif typography (Cormorant Garamond) + DM Sans + Noto Sans Devanagari
 - Floating petals, background music control, scroll-reveal animations
+- **Embedded Google Maps preview** with Open Maps / Share Location buttons
 - Countdown, WhatsApp RSVP, native sharing, Google Maps + location share, downloadable calendar event
 - Mobile-first responsive, `prefers-reduced-motion` support
 

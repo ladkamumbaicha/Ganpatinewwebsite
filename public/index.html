@@ -46,19 +46,6 @@
       crafted with Bappa's blessings.
     </p>
 
-    <div class="type-selection" role="group" aria-label="Choose invitation type">
-      <button class="type-card active" data-type="home" aria-pressed="true">
-        <span class="type-emoji">🏠</span>
-        <strong>Home Ganpati</strong>
-        <small>Family Celebration</small>
-      </button>
-      <button class="type-card" data-type="mandal" aria-pressed="false">
-        <span class="type-emoji">🏛️</span>
-        <strong>Mandal Ganpati</strong>
-        <small>Public Celebration</small>
-      </button>
-    </div>
-
     <button id="openInvitation" class="open-button">
       <span>Open Invitation</span>
       <b aria-hidden="true">→</b>
@@ -313,12 +300,15 @@
       </div>
     </div>
 
-    <div class="map-art" aria-hidden="true">
-      <div class="map-grid"></div>
-      <div class="road r1"></div>
-      <div class="road r2"></div>
-      <div class="road r3"></div>
-      <div class="map-pin"><span>ॐ</span></div>
+    <div class="map-frame">
+      <span class="map-badge" aria-hidden="true">📍 Google Maps</span>
+      <iframe
+        id="mapEmbed"
+        title="Google Map to the venue"
+        src=""
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
   </div>

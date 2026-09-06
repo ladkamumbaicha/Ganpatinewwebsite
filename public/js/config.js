@@ -55,6 +55,9 @@ window.INVITATION_CONFIG = {
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Mira+Road+East+Maharashtra",
 
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Mira+Road+East+Maharashtra&z=14&output=embed",
+
     contactName: "Vasani Family",
 
     whatsappNumber: "919082504631"
@@ -104,6 +107,9 @@ window.INVITATION_CONFIG = {
 
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Shanti+Nagar+Mira+Road+Maharashtra",
+
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Shanti+Nagar+Mira+Road+Maharashtra&z=14&output=embed",
 
     contactName: "Shanti Nagar Cha Gajavakra",
 

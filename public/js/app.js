@@ -48,6 +48,12 @@ function loadInvitation(type) {
   set("directionsButton", currentConfig.mapUrl);
   set("locationDirections", currentConfig.mapUrl);
 
+  const mapEmbed = $("#mapEmbed");
+  if (mapEmbed) {
+    mapEmbed.src = currentConfig.mapEmbedUrl ||
+      `https://www.google.com/maps?q=${encodeURIComponent(currentConfig.venueAddress)}&output=embed`;
+  }
+
   if (type === "mandal") {
     $("#inviteLabel").textContent = "CORDIALLY INVITES YOU FOR DARSHAN";
     $("#welcomeHeading").textContent = "You are warmly invited for Darshan";
@@ -145,22 +151,6 @@ function setupWhatsApp() {
     $("#rsvpButton").href = `https://wa.me/${number}?text=${message}`;
   }
 }
-
-/* ============================================================
-   TYPE SELECTION
-============================================================ */
-
-$$(".type-card").forEach(button => {
-  button.addEventListener("click", () => {
-    $$(".type-card").forEach(b => {
-      b.classList.remove("active");
-      b.setAttribute("aria-pressed", "false");
-    });
-    button.classList.add("active");
-    button.setAttribute("aria-pressed", "true");
-    loadInvitation(button.dataset.type);
-  });
-});
 
 /* ============================================================
    OPEN INVITATION
