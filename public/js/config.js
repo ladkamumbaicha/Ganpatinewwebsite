@@ -53,10 +53,10 @@ window.INVITATION_CONFIG = {
       "Mira Road East, Maharashtra",
 
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Mira+Road+East+Maharashtra",
+      "https://www.google.com/maps/place/Ekta+Yuva+Mandal(Miraroad+cha+Raja)/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Mira+Road+East+Maharashtra&z=14&output=embed",
+      "https://www.google.com/maps/place/Ekta+Yuva+Mandal(Miraroad+cha+Raja)/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
     contactName: "Vasani Family",
 
@@ -73,15 +73,15 @@ window.INVITATION_CONFIG = {
 
   mandal: {
 
-    familyName: "Shanti Nagar Cha Gajavakra",
+    familyName: "VASANI FAMILY",
 
-    familyNameMarathi: "शांती नगरचा गजवक्र",
+    familyNameMarathi: "वसानी परिवार",
 
     eyebrow: "|| श्री गणेशाय नमः ||",
 
-    title: "Shanti Nagar Cha Gajavakra",
+    title: "VASANI CHA RAJA",
 
-    titleMarathi: "शांती नगरचा गजवक्र",
+    titleMarathi: "वसानीचा राजा",
 
     tagline:
       "Join the community in Bappa's divine presence — Darshan, Aarti & Bhajan",
@@ -106,14 +106,14 @@ window.INVITATION_CONFIG = {
       "Shanti Nagar, Mira Road, Maharashtra",
 
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Shanti+Nagar+Mira+Road+Maharashtra",
+      "https://www.google.com/maps/place/Shanti+Nagar+Mira+Road+Maharashtra/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Shanti+Nagar+Mira+Road+Maharashtra&z=14&output=embed",
+      "https://www.google.com/maps/place/Shanti+Nagar+Mira+Road+Maharashtra/@19.277235,72.8613878,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7b1005512e1b1:0xf0dcd54a9d13ba40!8m2!3d19.277235!4d72.8613878!16s%2Fg%2F11lp6ct5ny?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
 
-    contactName: "Shanti Nagar Cha Gajavakra",
+    contactName: "DAKSH VASANI",
 
-    whatsappNumber: "919082504631"
+    whatsappNumber: "9082504631"
 
   },
 
