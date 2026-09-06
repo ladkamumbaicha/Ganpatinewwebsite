@@ -30,6 +30,9 @@ window.INVITATION_CONFIG = {
 
     titleMarathi: "आमच्या घरी बाप्पाचे आगमन",
 
+    tagline:
+      "विड्याचे पान आणि रोळीचा अक्षता — Bappa welcomes you home",
+
     invitationMessage:
       "With immense joy and devotion, we invite you and your family to our home to seek the blessings of Lord Ganesha and celebrate Ganeshotsav with us.",
 
@@ -76,6 +79,9 @@ window.INVITATION_CONFIG = {
     title: "Shanti Nagar Cha Gajavakra",
 
     titleMarathi: "शांती नगरचा गजवक्र",
+
+    tagline:
+      "Join the community in Bappa's divine presence — Darshan, Aarti & Bhajan",
 
     invitationMessage:
       "With immense devotion, we invite you and your family to join us for the auspicious Ganpati celebrations, Aagman, Darshan and Aarti.",

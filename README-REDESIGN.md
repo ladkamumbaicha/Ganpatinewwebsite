@@ -1,29 +1,23 @@
 # Ganpati Invitation — Redesigned
 
+The fully redesigned site lives under `public/` and is served by `server.js`.
+
 ## Edit the invitation
-Open `src/App.jsx` and edit the `CONFIG` object at the top:
-- `host`
-- `hostMarathi`
-- `date`
-- `time`
-- `venue`
-- `address`
-- `maps`
-- `whatsapp`
-- `eventStart`
-- invitation messages
+Open `public/js/config.js` and edit the `home` / `mandal` blocks:
+- `familyName`, `familyNameMarathi`, `title`, `titleMarathi`, `tagline`
+- `displayDate`, `displayTime`
+- `venueName`, `venueAddress`, `mapUrl`
+- `whatsappNumber`
+- invitation messages (English + Marathi)
 
 ## Music
-The redesign keeps the uploaded audio. It is copied to:
-`public/ganpati-song.mp3`
-
-If your uploaded ZIP did not contain an audio file, put your permitted Ganpati song at that path.
+Kept at `public/assets/ganpati-song.mp3` (also `public/ganpati-song.mp3`).
 
 ## Design
-- One universal invitation: no Home/Mandal choice screen.
-- Works for either a home Ganpati or a mandal by editing the CONFIG text.
-- Google Maps invitation + share location.
-- Background music with music control.
-- Smooth scroll/reveal transitions.
-- Text selection disabled.
-- Mobile-first responsive design.
+- Gilded welcome card with toran and Home/Mandal selection
+- Hero Ganesha mandala with rotating rings, toran leaves and flickering diyas
+- "गणपती बाप्पा मोरया" marquee ribbon
+- Editorial numbered sections — Invitation, Countdown, Details, Schedule, Gallery, Maps, Closing
+- Countdown, WhatsApp RSVP, native sharing, Google Maps location share, calendar download
+- Background music with control, floating petals, scroll reveal animations
+- Mobile-first responsive with reduced-motion support
