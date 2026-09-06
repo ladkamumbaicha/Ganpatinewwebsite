@@ -1,266 +1,751 @@
 (() => {
-  'use strict';
 
-  const config = window.INVITATION_CONFIG || {};
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+"use strict";
 
-  function fillContent() {
-    $$('[data-field]').forEach((node) => {
-      const key = node.dataset.field;
-      if (Object.prototype.hasOwnProperty.call(config, key)) {
-        node.textContent = config[key] || '';
-      }
-    });
+const config = window.INVITATION_CONFIG;
 
-    document.title = `${config.familyName || 'Family'} · Ganpati Invitation`;
+const $ = (s, p = document) => p.querySelector(s);
 
-    const directions = config.mapUrl || '#';
-    $('#directionsButton').href = directions;
-    $('#locationDirections').href = directions;
+const $$ = (s, p = document) =>
+  [...p.querySelectorAll(s)];
 
-    const scheduleList = $('#scheduleList');
-    (config.schedule || []).forEach((item, index) => {
-      const article = document.createElement('article');
-      article.className = 'timeline-item';
-      article.style.transitionDelay = `${index * 90}ms`;
+
+let selectedType = config.invitationType || "home";
+
+let currentConfig = config[selectedType];
+
+
+
+/* ============================================
+   HTML ESCAPE
+============================================ */
+
+function escapeHTML(value) {
+
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+
+}
+
+
+
+/* ============================================
+   LOAD CONTENT
+============================================ */
+
+function loadInvitation(type) {
+
+  selectedType = type;
+
+  currentConfig = config[type];
+
+  if (!currentConfig) return;
+
+
+  $$("[data-field]").forEach(node => {
+
+    const field = node.dataset.field;
+
+    if (
+      Object.prototype.hasOwnProperty.call(
+        currentConfig,
+        field
+      )
+    ) {
+
+      node.textContent =
+        currentConfig[field] || "";
+
+    }
+
+  });
+
+
+  document.title =
+    `${currentConfig.familyName} · Ganpati Invitation`;
+
+
+  $("#directionsButton").href =
+    currentConfig.mapUrl;
+
+
+  $("#locationDirections").href =
+    currentConfig.mapUrl;
+
+
+  if (type === "mandal") {
+
+    $("#inviteLabel").textContent =
+      "CORDIALLY INVITES YOU FOR DARSHAN";
+
+    $("#welcomeHeading").textContent =
+      "You are warmly invited for Darshan";
+
+  } else {
+
+    $("#inviteLabel").textContent =
+      "CORDIALLY INVITES YOU TO CELEBRATE";
+
+    $("#welcomeHeading").textContent =
+      "You are warmly invited";
+
+  }
+
+
+  loadSchedule();
+
+  setupWhatsApp();
+
+  startCountdown();
+
+}
+
+
+
+/* ============================================
+   SCHEDULE
+============================================ */
+
+function loadSchedule() {
+
+  const list = $("#scheduleList");
+
+  list.innerHTML = "";
+
+  (config.schedule || []).forEach(
+    (item, index) => {
+
+      const article =
+        document.createElement("article");
+
+      article.className =
+        "timeline-item reveal";
+
+      article.style.transitionDelay =
+        `${index * 100}ms`;
+
       article.innerHTML = `
-        <span class="timeline-time">${escapeHtml(item.time)}</span>
-        <strong class="timeline-title">${escapeHtml(item.title)}</strong>
-        <span class="timeline-icon">${escapeHtml(item.icon || 'ॐ')}</span>
+
+        <div class="timeline-dot">
+          ${escapeHTML(item.icon || "ॐ")}
+        </div>
+
+        <div>
+          <span class="timeline-time">
+            ${escapeHTML(item.time)}
+          </span>
+
+          <strong class="timeline-title">
+            ${escapeHTML(item.title)}
+          </strong>
+        </div>
+
       `;
-      scheduleList.appendChild(article);
-    });
 
-    const captions = config.galleryCaptions || [];
-    $$('#galleryGrid figcaption').forEach((caption, index) => {
-      caption.textContent = captions[index] || `Celebration ${index + 1}`;
-    });
+      list.appendChild(article);
 
-    const rsvpButton = $('#rsvpButton');
-    const phone = String(config.whatsappNumber || '').replace(/\D/g, '');
-    const message = encodeURIComponent(
-      `Namaste ${config.contactName || ''}, thank you for inviting us for Ganpati Darshan. 🙏`
-    );
-    if (phone) {
-      rsvpButton.href = `https://wa.me/${phone}?text=${message}`;
-    } else {
-      rsvpButton.href = `https://wa.me/?text=${message}`;
-      rsvpButton.addEventListener('click', () => showToast('Add your WhatsApp number in public/js/config.js'));
     }
+  );
+
+}
+
+
+
+/* ============================================
+   COUNTDOWN
+============================================ */
+
+let countdownTimer;
+
+function startCountdown() {
+
+  clearInterval(countdownTimer);
+
+  const target =
+    new Date(currentConfig.eventStart).getTime();
+
+  const end =
+    new Date(currentConfig.eventEnd).getTime();
+
+  if (!Number.isFinite(target)) return;
+
+
+  function update() {
+
+    const now = Date.now();
+
+    let difference =
+      target - now;
+
+
+    if (
+      now >= target &&
+      (!Number.isFinite(end) || now <= end)
+    ) {
+
+      difference = 0;
+
+      $("#countdownStatus").textContent =
+        "Bappa is here — come for Darshan! 🙏";
+
+    }
+
+    else if (
+      Number.isFinite(end) &&
+      now > end
+    ) {
+
+      difference = 0;
+
+      $("#countdownStatus").textContent =
+        "Thank you for celebrating with Bappa. 🙏";
+
+    }
+
+    else {
+
+      $("#countdownStatus").textContent =
+        "Every moment brings us closer to Bappa.";
+
+    }
+
+
+    const days =
+      Math.floor(difference / 86400000);
+
+    const hours =
+      Math.floor(
+        (difference % 86400000) / 3600000
+      );
+
+    const minutes =
+      Math.floor(
+        (difference % 3600000) / 60000
+      );
+
+    const seconds =
+      Math.floor(
+        (difference % 60000) / 1000
+      );
+
+
+    $("#days").textContent =
+      String(Math.max(0, days)).padStart(2, "0");
+
+    $("#hours").textContent =
+      String(Math.max(0, hours)).padStart(2, "0");
+
+    $("#minutes").textContent =
+      String(Math.max(0, minutes)).padStart(2, "0");
+
+    $("#seconds").textContent =
+      String(Math.max(0, seconds)).padStart(2, "0");
+
   }
 
-  function escapeHtml(value) {
-    return String(value ?? '')
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;')
-      .replaceAll('"', '&quot;')
-      .replaceAll("'", '&#039;');
-  }
 
-  function startCountdown() {
-    const target = new Date(config.eventStart).getTime();
-    const end = new Date(config.eventEnd).getTime();
-    const status = $('#countdownStatus');
+  update();
 
-    if (!Number.isFinite(target)) {
-      status.textContent = 'Set a valid event date in config.js';
-      return;
-    }
-
-    function update() {
-      const now = Date.now();
-      let difference = target - now;
-
-      if (now >= target && (!Number.isFinite(end) || now <= end)) {
-        difference = 0;
-        status.textContent = 'Bappa is here—come for darshan!';
-      } else if (Number.isFinite(end) && now > end) {
-        difference = 0;
-        status.textContent = 'Thank you for celebrating with us.';
-      } else {
-        status.textContent = 'Every moment brings us closer to Bappa.';
-      }
-
-      const values = {
-        days: Math.floor(difference / 86400000),
-        hours: Math.floor((difference % 86400000) / 3600000),
-        minutes: Math.floor((difference % 3600000) / 60000),
-        seconds: Math.floor((difference % 60000) / 1000),
-      };
-
-      Object.entries(values).forEach(([id, value]) => {
-        $(`#${id}`).textContent = String(Math.max(0, value)).padStart(2, '0');
-      });
-    }
-
-    update();
+  countdownTimer =
     setInterval(update, 1000);
-  }
 
-  function setupReveal() {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.16, rootMargin: '0px 0px -40px' }
+}
+
+
+
+/* ============================================
+   WHATSAPP
+============================================ */
+
+function setupWhatsApp() {
+
+  const number =
+    String(currentConfig.whatsappNumber || "")
+      .replace(/\D/g, "");
+
+
+  const message =
+    encodeURIComponent(
+      `Namaste 🙏 Thank you for inviting me for Ganpati Darshan at ${currentConfig.familyName}. Ganpati Bappa Morya! 🙏`
     );
 
-    $$('.reveal, .timeline-item').forEach((item) => observer.observe(item));
+
+  if (number) {
+
+    $("#rsvpButton").href =
+      `https://wa.me/${number}?text=${message}`;
+
   }
 
-  let audioContext;
-  let ambientTimer;
-  let soundOn = false;
+}
 
-  function chime() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    audioContext ||= new AudioCtx();
-    if (audioContext.state === 'suspended') audioContext.resume();
 
-    const now = audioContext.currentTime;
-    [523.25, 659.25, 783.99].forEach((frequency, index) => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0, now + index * 0.12);
-      gain.gain.linearRampToValueAtTime(0.075, now + index * 0.12 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.12 + 1.6);
-      oscillator.connect(gain).connect(audioContext.destination);
-      oscillator.start(now + index * 0.12);
-      oscillator.stop(now + index * 0.12 + 1.7);
-    });
-  }
 
-  function ambientPulse() {
-    if (!soundOn) return;
-    chime();
-    ambientTimer = window.setTimeout(ambientPulse, 12500);
-  }
+/* ============================================
+   TYPE SELECTION
+============================================ */
 
-  function toggleSound(force) {
-    soundOn = typeof force === 'boolean' ? force : !soundOn;
-    const button = $('#musicButton');
-    button.classList.toggle('muted', !soundOn);
-    button.setAttribute('aria-pressed', String(soundOn));
-    if (ambientTimer) clearTimeout(ambientTimer);
-    if (soundOn) ambientPulse();
-  }
+$$(".type-card").forEach(button => {
 
-  function openInvitation() {
-    $('#welcomeScreen').classList.add('opened');
-    $('#mainContent').setAttribute('aria-hidden', 'false');
-    $('#musicButton').classList.add('visible');
-    document.body.classList.remove('locked');
-    toggleSound(true);
-    createPetalBurst(22);
-    setTimeout(() => $('.hero-content')?.classList.add('in-view'), 250);
-  }
+  button.addEventListener(
+    "click",
+    () => {
 
-  function createPetalBurst(count = 12) {
-    const container = $('#petals');
-    for (let i = 0; i < count; i += 1) {
-      setTimeout(() => {
-        const petal = document.createElement('span');
-        petal.className = 'petal';
-        petal.style.left = `${Math.random() * 100}%`;
-        petal.style.setProperty('--drift', `${Math.round(Math.random() * 180 - 90)}px`);
-        petal.style.animationDuration = `${6 + Math.random() * 6}s`;
-        petal.style.transform = `rotate(${Math.random() * 360}deg)`;
-        container.appendChild(petal);
-        setTimeout(() => petal.remove(), 12500);
-      }, i * 130);
+      $$(".type-card")
+        .forEach(b =>
+          b.classList.remove("active")
+        );
+
+      button.classList.add("active");
+
+      loadInvitation(
+        button.dataset.type
+      );
+
     }
-  }
+  );
 
-  function startPetals() {
-    window.setInterval(() => {
-      if (!document.hidden && !document.body.classList.contains('locked')) createPetalBurst(2);
-    }, 3500);
-  }
+});
 
-  function downloadCalendar() {
-    const start = new Date(config.eventStart);
-    const end = new Date(config.eventEnd);
-    if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime())) {
-      showToast('Please add valid event dates in config.js');
-      return;
-    }
 
-    const formatIcs = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const safeText = (text) => String(text || '').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Ganpati Invitation//EN',
-      'CALSCALE:GREGORIAN',
-      'BEGIN:VEVENT',
-      `UID:${Date.now()}@ganpati-invitation`,
-      `DTSTAMP:${formatIcs(new Date())}`,
-      `DTSTART:${formatIcs(start)}`,
-      `DTEND:${formatIcs(end)}`,
-      `SUMMARY:${safeText(`Ganpati Darshan - ${config.familyName}`)}`,
-      `DESCRIPTION:${safeText(config.invitationMessage)}`,
-      `LOCATION:${safeText(`${config.venueName}, ${config.venueAddress}`)}`,
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
 
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'ganpati-invitation.ics';
-    link.click();
-    URL.revokeObjectURL(url);
-    showToast('Calendar file created');
-  }
+/* ============================================
+   OPEN INVITATION
+============================================ */
 
-  async function shareInvitation() {
-    const data = {
-      title: document.title,
-      text: `${config.familyName} invites you for Ganpati Darshan.`,
-      url: window.location.href,
-    };
+$("#openInvitation")
+  .addEventListener("click", async () => {
+
+    $("#welcomeScreen")
+      .classList.add("opened");
+
+    $("#mainContent")
+      .setAttribute("aria-hidden", "false");
+
+    document.body.classList.remove("locked");
+
+    $("#musicButton")
+      .classList.add("visible");
+
+
+    const music =
+      $("#ganpatiMusic");
+
 
     try {
-      if (navigator.share) {
-        await navigator.share(data);
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('Invitation link copied');
-      }
-    } catch (error) {
-      if (error?.name !== 'AbortError') showToast('Unable to share right now');
+
+      await music.play();
+
+      $("#musicButton")
+        .classList.add("playing");
+
     }
-  }
 
-  let toastTimer;
-  function showToast(message) {
-    const toast = $('#toast');
-    toast.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-  }
+    catch {
 
-  document.addEventListener('DOMContentLoaded', () => {
-    fillContent();
-    startCountdown();
-    setupReveal();
-    startPetals();
+      console.log(
+        "Music needs user interaction."
+      );
 
-    $('#openInvitation').addEventListener('click', openInvitation);
-    $('#musicButton').addEventListener('click', () => toggleSound());
-    $('#calendarButton').addEventListener('click', downloadCalendar);
-    $('#shareButton').addEventListener('click', shareInvitation);
+    }
+
+
+    createPetals(25);
+
+    setTimeout(() => {
+
+      $(".hero-content")
+        ?.classList.add("in-view");
+
+    }, 300);
+
   });
+
+
+
+/* ============================================
+   MUSIC
+============================================ */
+
+$("#musicButton")
+  .addEventListener("click", () => {
+
+    const music =
+      $("#ganpatiMusic");
+
+
+    if (music.paused) {
+
+      music.play();
+
+      $("#musicButton")
+        .classList.add("playing");
+
+    }
+
+    else {
+
+      music.pause();
+
+      $("#musicButton")
+        .classList.remove("playing");
+
+    }
+
+  });
+
+
+
+/* ============================================
+   PETALS
+============================================ */
+
+function createPetals(count = 10) {
+
+  const container =
+    $("#petals");
+
+
+  for (let i = 0; i < count; i++) {
+
+    setTimeout(() => {
+
+      const petal =
+        document.createElement("span");
+
+      petal.className = "petal";
+
+      petal.style.left =
+        `${Math.random() * 100}%`;
+
+      petal.style.setProperty(
+        "--drift",
+        `${Math.random() * 180 - 90}px`
+      );
+
+      petal.style.animationDuration =
+        `${6 + Math.random() * 5}s`;
+
+      container.appendChild(petal);
+
+
+      setTimeout(
+        () => petal.remove(),
+        12000
+      );
+
+    }, i * 100);
+
+  }
+
+}
+
+
+setInterval(() => {
+
+  if (
+    !document.hidden &&
+    !document.body.classList.contains("locked")
+  ) {
+
+    createPetals(2);
+
+  }
+
+}, 3500);
+
+
+
+/* ============================================
+   SCROLL REVEAL
+============================================ */
+
+const observer =
+  new IntersectionObserver(
+    entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target
+            .classList.add("in-view");
+
+          observer.unobserve(
+            entry.target
+          );
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
+    }
+  );
+
+
+$$(".reveal")
+  .forEach(el =>
+    observer.observe(el)
+  );
+
+
+
+/* ============================================
+   SHARE INVITATION
+============================================ */
+
+$("#shareButton")
+  .addEventListener("click", async () => {
+
+    const shareData = {
+
+      title: document.title,
+
+      text:
+        `${currentConfig.familyName} invites you for Ganpati Darshan 🙏`,
+
+      url:
+        window.location.href
+
+    };
+
+
+    try {
+
+      if (navigator.share) {
+
+        await navigator.share(
+          shareData
+        );
+
+      }
+
+      else {
+
+        await navigator.clipboard
+          .writeText(
+            window.location.href
+          );
+
+        showToast(
+          "Invitation link copied!"
+        );
+
+      }
+
+    }
+
+    catch {}
+
+  });
+
+
+
+/* ============================================
+   SHARE LOCATION
+============================================ */
+
+$("#shareLocation")
+  .addEventListener("click", async () => {
+
+    const data = {
+
+      title:
+        `${currentConfig.familyName} - Ganpati Darshan`,
+
+      text:
+        `📍 Ganpati Darshan Location\n\n${currentConfig.venueName}\n${currentConfig.venueAddress}\n\nOpen Google Maps:\n${currentConfig.mapUrl}`,
+
+      url:
+        currentConfig.mapUrl
+
+    };
+
+
+    try {
+
+      if (navigator.share) {
+
+        await navigator.share(data);
+
+      }
+
+      else {
+
+        await navigator.clipboard
+          .writeText(
+            currentConfig.mapUrl
+          );
+
+        showToast(
+          "Google Maps location copied!"
+        );
+
+      }
+
+    }
+
+    catch {}
+
+  });
+
+
+
+/* ============================================
+   CALENDAR
+============================================ */
+
+$("#calendarButton")
+  .addEventListener("click", () => {
+
+    const start =
+      new Date(currentConfig.eventStart);
+
+    const end =
+      new Date(currentConfig.eventEnd);
+
+
+    if (
+      !Number.isFinite(start.getTime()) ||
+      !Number.isFinite(end.getTime())
+    ) {
+
+      showToast(
+        "Please set valid event dates."
+      );
+
+      return;
+
+    }
+
+
+    const format =
+      date =>
+        date
+          .toISOString()
+          .replace(/[-:]/g, "")
+          .replace(/\.\d{3}/, "");
+
+
+    const ics = [
+
+      "BEGIN:VCALENDAR",
+
+      "VERSION:2.0",
+
+      "PRODID:-//Ganpati Invitation//EN",
+
+      "BEGIN:VEVENT",
+
+      `DTSTART:${format(start)}`,
+
+      `DTEND:${format(end)}`,
+
+      `SUMMARY:Ganpati Darshan - ${currentConfig.familyName}`,
+
+      `LOCATION:${currentConfig.venueName}, ${currentConfig.venueAddress}`,
+
+      "END:VEVENT",
+
+      "END:VCALENDAR"
+
+    ].join("\r\n");
+
+
+    const blob =
+      new Blob(
+        [ics],
+        {
+          type:
+            "text/calendar"
+        }
+      );
+
+
+    const url =
+      URL.createObjectURL(blob);
+
+
+    const link =
+      document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+      "ganpati-invitation.ics";
+
+    link.click();
+
+
+    URL.revokeObjectURL(url);
+
+    showToast(
+      "Calendar invitation created!"
+    );
+
+  });
+
+
+
+/* ============================================
+   TOAST
+============================================ */
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast =
+    $("#toast");
+
+  toast.textContent =
+    message;
+
+  toast.classList.add("show");
+
+
+  clearTimeout(toastTimer);
+
+
+  toastTimer =
+    setTimeout(
+      () =>
+        toast.classList.remove("show"),
+      3000
+    );
+
+}
+
+
+
+/* ============================================
+   INITIAL LOAD
+============================================ */
+
+window.addEventListener(
+  "load",
+  () => {
+
+    setTimeout(() => {
+
+      $("#loader")
+        .classList.add("hidden");
+
+    }, 700);
+
+
+    loadInvitation(
+      selectedType
+    );
+
+  }
+);
+
 })();
