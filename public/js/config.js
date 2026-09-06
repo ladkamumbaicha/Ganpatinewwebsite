@@ -30,6 +30,9 @@ window.INVITATION_CONFIG = {
 
     titleMarathi: "आमच्या घरी बाप्पाचे आगमन",
 
+    tagline:
+      "विड्याचे पान आणि रोळीचा अक्षता — Bappa welcomes you home",
+
     invitationMessage:
       "With immense joy and devotion, we invite you and your family to our home to seek the blessings of Lord Ganesha and celebrate Ganeshotsav with us.",
 
@@ -51,6 +54,9 @@ window.INVITATION_CONFIG = {
 
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Mira+Road+East+Maharashtra",
+
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Mira+Road+East+Maharashtra&z=14&output=embed",
 
     contactName: "Vasani Family",
 
@@ -77,6 +83,9 @@ window.INVITATION_CONFIG = {
 
     titleMarathi: "शांती नगरचा गजवक्र",
 
+    tagline:
+      "Join the community in Bappa's divine presence — Darshan, Aarti & Bhajan",
+
     invitationMessage:
       "With immense devotion, we invite you and your family to join us for the auspicious Ganpati celebrations, Aagman, Darshan and Aarti.",
 
@@ -98,6 +107,9 @@ window.INVITATION_CONFIG = {
 
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=Shanti+Nagar+Mira+Road+Maharashtra",
+
+    mapEmbedUrl:
+      "https://www.google.com/maps?q=Shanti+Nagar+Mira+Road+Maharashtra&z=14&output=embed",
 
     contactName: "Shanti Nagar Cha Gajavakra",
 

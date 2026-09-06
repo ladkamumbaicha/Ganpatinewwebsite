@@ -2,76 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-  <meta name="theme-color" content="#6d0718">
-  <meta name="description" content="Digital Ganpati Invitation">
-  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Ganpati">
-  <meta name="color-scheme" content="dark">
-
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4e0a1a">
+  <meta name="description" content="A premium digital Ganpati invitation.">
   <title>Ganpati Invitation</title>
-
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="/assets/ganesha-line.svg">
+  <script>document.documentElement.className+=" js";</script>
   <link rel="stylesheet" href="/css/styles.css">
-
   <script defer src="/js/config.js"></script>
   <script defer src="/js/app.js"></script>
 </head>
 
 <body class="locked">
 
-<div id="loader">
-  <div class="loader-ganesha">ॐ</div>
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-seal">ॐ</div>
   <p>गणपती बाप्पा मोरया</p>
 </div>
 
-<div class="petals" id="petals"></div>
+<!-- AMBIENT LAYERS -->
+<div class="grain" aria-hidden="true"></div>
+<div id="petals" aria-hidden="true"></div>
 
-<!-- WELCOME -->
-<section class="welcome-screen" id="welcomeScreen">
+<!-- ================= WELCOME / ENTRY ================= -->
+<section class="welcome-screen" id="welcomeScreen" aria-label="Open invitation">
 
+  <div class="welcome-halo"></div>
   <div class="welcome-glow"></div>
 
   <div class="welcome-card">
 
+    <div class="mini-toran"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
     <div class="om-mark">ॐ</div>
 
-    <p class="small-gold">|| श्री गणेशाय नमः ||</p>
+    <p class="small-gold">॥ श्री गणेशाय नमः ॥</p>
 
-    <h1>
-      Ganpati
-      <span>Invitation</span>
-    </h1>
+    <h1>Ganpati <em>Invitation</em></h1>
 
     <p class="welcome-copy">
       A beautiful digital invitation<br>
-      created with Bappa's blessings.
+      crafted with Bappa's blessings.
     </p>
-
-    <div class="type-selection">
-
-      <button class="type-card active" data-type="home">
-        <span>🏠</span>
-        <strong>Home Ganpati</strong>
-        <small>Family Celebration</small>
-      </button>
-
-      <button class="type-card" data-type="mandal">
-        <span>🏛️</span>
-        <strong>Mandal Ganpati</strong>
-        <small>Public Celebration</small>
-      </button>
-
-    </div>
 
     <button id="openInvitation" class="open-button">
       <span>Open Invitation</span>
-      <b>→</b>
+      <b aria-hidden="true">→</b>
     </button>
 
     <p class="tap-note">🔊 Music will start after opening</p>
@@ -80,175 +57,144 @@
 
 </section>
 
-
 <!-- MUSIC -->
-<button id="musicButton" class="music-button">
-  <span class="music-bars">
-    <i></i><i></i><i></i><i></i>
-  </span>
-  <span>Music</span>
+<button id="musicButton" class="music-button" aria-label="Toggle music">
+  <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="music-label">Music</span>
 </button>
+
+<!-- NAV -->
+<nav id="navBar" class="nav-bar" aria-label="Sections">
+  <a class="nav-brand" href="#hero"><span>ॐ</span><b>Ganpati</b></a>
+  <div class="nav-links">
+    <a href="#invitation">Invitation</a>
+    <a href="#details">Details</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#location">Location</a>
+  </div>
+  <button id="navShare" class="nav-share">Share ↗</button>
+</nav>
 
 <audio id="ganpatiMusic" loop preload="auto">
   <source src="/assets/ganpati-song.mp3" type="audio/mpeg">
 </audio>
 
-
 <main id="mainContent" aria-hidden="true">
 
-<!-- HERO -->
-<section class="hero section">
+<!-- ================= HERO ================= -->
+<section class="hero section" id="hero">
 
-  <div class="hero-orbit one"></div>
-  <div class="hero-orbit two"></div>
+  <div class="hero-rings" aria-hidden="true">
+    <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+  </div>
 
-  <div class="toran">
+  <div class="toran" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
     <span></span><span></span><span></span><span></span>
+    <span></span><span></span>
+  </div>
+
+  <div class="diya d1" aria-hidden="true"></div>
+  <div class="diya d2" aria-hidden="true"></div>
+  <div class="diya d3" aria-hidden="true"></div>
+
+  <div class="hero-ganesha">
+    <div class="sun-disc"></div>
+    <div class="mandala-ring"></div>
+    <img src="/assets/ganesha-line.svg" alt="Lord Ganesha line art">
+    <span class="om-seal">ॐ</span>
   </div>
 
   <div class="hero-content reveal">
-
     <p class="devotional" data-field="eyebrow"></p>
-
-    <div class="ganesha">
-      <img src="/assets/ganesha-line.svg" alt="Lord Ganesha">
-    </div>
-
     <p class="family-marathi" data-field="familyNameMarathi"></p>
-
-    <p class="invite-label" id="inviteLabel">
-      CORDIALLY INVITES YOU
-    </p>
-
+    <p class="invite-label" id="inviteLabel">CORDIALLY INVITES YOU</p>
     <h1 class="hero-title">
       <span data-field="title"></span>
       <em data-field="titleMarathi"></em>
     </h1>
-
     <div class="date-ribbon">
-      <span></span>
+      <span class="rule"></span>
       <strong data-field="displayDate"></strong>
-      <span></span>
+      <span class="rule"></span>
     </div>
-
+    <p class="hero-tagline" data-field="tagline"></p>
     <p class="venue" data-field="venueName"></p>
-
-    <a href="#invitation" class="scroll">
-      SCROLL TO DISCOVER
-      <i></i>
-    </a>
-
+    <a href="#invitation" class="scroll-cue">Scroll to discover <i></i></a>
   </div>
 
 </section>
 
-
-<!-- INVITATION -->
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="mq part-a">
+      <span>गणपती बाप्पा मोरया</span><b>✦</b>
+      <span>GANPATI BAPPA MORYA</span><b>✦</b>
+      <span>वक्रतुंड महाकाय</span><b>✦</b>
+      <span>GANPATI BAPPA MORYA</span><b>✦</b>
+      <span>गणपती बाप्पा मोरया</span><b>✦</b>
+    </span><span class="mq part-b">
+      <span>गणपती बाप्पा मोरया</span><b>✦</b>
+      <span>GANPATI BAPPA MORYA</span><b>✦</b>
+      <span>वक्रतुंड महाकाय</span><b>✦</b>
+      <span>GANPATI BAPPA MORYA</span><b>✦</b>
+      <span>गणपती बाप्पा मोरया</span><b>✦</b>
+    </span>
+  </div>
+</div>
+<!-- ================= INVITATION ================= -->
 <section class="invitation section" id="invitation">
-
   <div class="container split">
 
     <div class="message reveal">
-
-      <span class="number">01</span>
-
+      <span class="sec-no">01</span>
       <p class="kicker">WITH BAPPA'S BLESSINGS</p>
-
-      <h2 id="welcomeHeading">
-        You are warmly invited
-      </h2>
-
+      <h2 id="welcomeHeading">You are warmly invited</h2>
       <p class="english" data-field="invitationMessage"></p>
-
       <p class="marathi" data-field="invitationMessageMarathi"></p>
-
       <div class="signature">
-        <span>With love & blessings,</span>
+        <span>With love &amp; blessings,</span>
         <strong data-field="familyName"></strong>
       </div>
-
     </div>
 
     <div class="arch reveal">
-
       <div class="arch-frame">
-
         <div class="sun"></div>
-
         <img src="/assets/ganesha-line.svg" alt="">
-
-        <div class="lotus">
-          <i></i><i></i><i></i><i></i><i></i>
-        </div>
-
+        <div class="lotus"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-
     </div>
 
   </div>
-
 </section>
 
-
-<!-- COUNTDOWN -->
+<!-- ================= COUNTDOWN ================= -->
 <section class="countdown-section section">
-
+  <div class="count-ring" aria-hidden="true"></div>
   <div class="container center reveal">
-
     <p class="kicker">THE AUSPICIOUS MOMENT</p>
-
     <h2>Bappa arrives in</h2>
-
     <div class="countdown">
-
-      <div>
-        <strong id="days">00</strong>
-        <span>Days</span>
-      </div>
-
-      <div>
-        <strong id="hours">00</strong>
-        <span>Hours</span>
-      </div>
-
-      <div>
-        <strong id="minutes">00</strong>
-        <span>Minutes</span>
-      </div>
-
-      <div>
-        <strong id="seconds">00</strong>
-        <span>Seconds</span>
-      </div>
-
+      <div class="cd-cell"><strong id="days">00</strong><span>Days</span></div>
+      <div class="cd-cell"><strong id="hours">00</strong><span>Hours</span></div>
+      <div class="cd-cell"><strong id="minutes">00</strong><span>Minutes</span></div>
+      <div class="cd-cell"><strong id="seconds">00</strong><span>Seconds</span></div>
     </div>
-
-    <p id="countdownStatus"></p>
-
+    <p id="countdownStatus" class="count-status"></p>
   </div>
-
 </section>
 
-
-<!-- DETAILS -->
+<!-- ================= DETAILS ================= -->
 <section class="details section" id="details">
-
   <div class="container">
 
     <div class="heading reveal">
-
-      <span class="number">02</span>
-
+      <span class="sec-no">02</span>
       <p class="kicker">CELEBRATION DETAILS</p>
-
-      <h2>
-        Come for Darshan,<br>
-        stay for the blessings.
-      </h2>
-
+      <h2>Come for Darshan,<br>stay for the blessings.</h2>
     </div>
-
 
     <div class="detail-grid">
 
@@ -275,208 +221,121 @@
 
     </div>
 
-
     <div class="action-row reveal">
-
-      <a
-        id="directionsButton"
-        class="primary-action"
-        target="_blank"
-        rel="noopener">
-        📍 Get Directions
-      </a>
-
-      <button id="calendarButton" class="secondary-action">
-        📅 Add to Calendar
-      </button>
-
+      <a id="directionsButton" class="primary-action" target="_blank" rel="noopener">📍 Get Directions</a>
+      <button id="calendarButton" class="secondary-action">📅 Add to Calendar</button>
     </div>
 
   </div>
-
 </section>
 
-
-<!-- SCHEDULE -->
+<!-- ================= SCHEDULE ================= -->
 <section class="schedule section" id="schedule">
-
   <div class="container schedule-layout">
 
     <div class="schedule-intro reveal">
-
-      <span class="number">03</span>
-
+      <span class="sec-no">03</span>
       <p class="kicker">DAILY SCHEDULE</p>
-
       <h2>A day filled with devotion</h2>
-
-      <p>
-        Join us with your family and experience
-        the divine presence of Bappa.
-      </p>
-
+      <p>Join us with your family and experience the divine presence of Bappa.</p>
+      <div class="aarti-seal">🙏 Daily Aarti &amp; Darshan</div>
     </div>
 
     <div id="scheduleList" class="timeline"></div>
 
   </div>
-
 </section>
-
-
-<!-- GALLERY -->
+<!-- ================= GALLERY ================= -->
 <section class="gallery section" id="gallery">
-
   <div class="container">
 
     <div class="heading reveal">
-
-      <span class="number">04</span>
-
+      <span class="sec-no">04</span>
       <p class="kicker">GLIMPSES OF DEVOTION</p>
-
       <h2>Moments with Bappa</h2>
-
     </div>
 
     <div class="gallery-grid">
 
       <figure class="gallery-item tall reveal">
-        <img src="/assets/gallery-1.svg" alt="Divine Arrival of Ganpati" width="800" height="1100" loading="lazy" decoding="async">
+        <img src="/assets/gallery-1.svg" alt="Divine Arrival">
         <figcaption>Divine Arrival</figcaption>
       </figure>
 
       <figure class="gallery-item reveal">
-        <img src="/assets/gallery-2.svg" alt="Blessings of Bappa" width="900" height="650" loading="lazy" decoding="async">
+        <img src="/assets/gallery-2.svg" alt="Blessings of Bappa">
         <figcaption>Blessings of Bappa</figcaption>
       </figure>
 
       <figure class="gallery-item reveal">
-        <img src="/assets/gallery-3.svg" alt="Festive Aarti" width="900" height="650" loading="lazy" decoding="async">
+        <img src="/assets/gallery-3.svg" alt="Festive Aarti">
         <figcaption>Festive Aarti</figcaption>
       </figure>
 
       <figure class="gallery-item wide reveal">
-        <img src="/assets/gallery-4.svg" alt="Ganpati Bappa Morya celebration" width="900" height="650" loading="lazy" decoding="async">
+        <img src="/assets/gallery-4.svg" alt="Ganpati Bappa Morya">
         <figcaption>Ganpati Bappa Morya</figcaption>
       </figure>
 
     </div>
 
   </div>
-
 </section>
 
-
-<!-- GOOGLE MAPS -->
+<!-- ================= LOCATION ================= -->
 <section class="location section" id="location">
-
   <div class="container location-card reveal">
 
     <div class="location-copy">
-
-      <span class="number">05</span>
-
+      <span class="sec-no">05</span>
       <p class="kicker">GOOGLE MAPS INVITATION</p>
-
-      <h2>
-        Come and take<br>
-        Bappa's blessings.
-      </h2>
-
+      <h2>Come and take<br>Bappa's blessings.</h2>
       <h3 data-field="venueName"></h3>
-
       <p data-field="venueAddress"></p>
-
       <div class="map-buttons">
-
-        <a
-          id="locationDirections"
-          class="primary-action"
-          target="_blank"
-          rel="noopener">
-          📍 Open Google Maps
-        </a>
-
-        <button id="shareLocation" class="secondary-action">
-          📤 Share Location
-        </button>
-
+        <a id="locationDirections" class="primary-action" target="_blank" rel="noopener">📍 Open Google Maps</a>
+        <button id="shareLocation" class="secondary-action">📤 Share Location</button>
       </div>
-
     </div>
 
-
-    <div class="map-art">
-
-      <div class="map-grid"></div>
-
-      <div class="road r1"></div>
-      <div class="road r2"></div>
-      <div class="road r3"></div>
-
-      <div class="map-pin">
-        <span>ॐ</span>
-      </div>
-
+    <div class="map-frame">
+      <span class="map-badge" aria-hidden="true">📍 Google Maps</span>
+      <iframe
+        id="mapEmbed"
+        title="Google Map to the venue"
+        src=""
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
 
   </div>
-
 </section>
 
-
-<!-- CLOSING -->
+<!-- ================= CLOSING ================= -->
 <section class="closing section">
-
-  <div class="mandala"></div>
-
+  <div class="mandala" aria-hidden="true"></div>
   <div class="closing-content reveal">
-
-    <p class="devotional">
-      गणपती बाप्पा मोरया 🙏
-    </p>
-
+    <p class="devotional">गणपती बाप्पा मोरया 🙏</p>
     <img src="/assets/ganesha-line.svg" alt="Lord Ganesha">
-
-    <h2>
-      Your presence will make<br>
-      our celebration complete.
-    </h2>
-
-    <p>
-      Please join us with your family
-      and receive Bappa's blessings.
-    </p>
-
+    <h2>Your presence will make<br>our celebration complete.</h2>
+    <p>Please join us with your family and receive Bappa's blessings.</p>
     <div class="closing-actions">
-
-      <button id="shareButton" class="primary-action">
-        📤 Share Invitation
-      </button>
-
-      <a
-        id="rsvpButton"
-        class="secondary-action"
-        target="_blank"
-        rel="noopener">
-        💬 RSVP on WhatsApp
-      </a>
-
+      <button id="shareButton" class="primary-action">📤 Share Invitation</button>
+      <a id="rsvpButton" class="secondary-action" target="_blank" rel="noopener">💬 RSVP on WhatsApp</a>
     </div>
-
-    <strong
-      class="closing-family"
-      data-field="familyName">
-    </strong>
-
+    <strong class="closing-family" data-field="familyName"></strong>
   </div>
-
 </section>
+
+<footer class="footer">
+  <span>ॐ Ganpati Invitation</span>
+  <span>Made with devotion • 2026</span>
+</footer>
 
 </main>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
 </body>
 </html>
