@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs><radialGradient id="r"><stop stop-color="#8c1129"/><stop offset="1" stop-color="#2a030b"/></radialGradient></defs>
-  <rect width="1200" height="630" fill="url(#r)"/>
-  <circle cx="600" cy="315" r="235" fill="none" stroke="#efc56d" stroke-opacity=".22" stroke-width="2"/>
-  <circle cx="600" cy="315" r="185" fill="none" stroke="#efc56d" stroke-opacity=".18" stroke-dasharray="8 10"/>
-  <text x="600" y="245" text-anchor="middle" fill="#efc56d" font-size="80" font-family="serif">ॐ</text>
-  <text x="600" y="340" text-anchor="middle" fill="#fff6df" font-size="68" font-family="Georgia,serif">Ganpati Invitation</text>
-  <text x="600" y="400" text-anchor="middle" fill="#efc56d" font-size="25" font-family="sans-serif" letter-spacing="7">YOU ARE WARMLY INVITED</text>
-</svg>

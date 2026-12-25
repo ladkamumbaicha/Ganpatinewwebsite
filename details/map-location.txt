@@ -1,0 +1,8 @@
+MAP LOCATION DETAILS
+
+Edit details/site-details.js and fill in:
+venueName      Name shown on the invitation and map panel
+venueAddress   Full address shown to guests
+googleMapsUrl  Share link from Google Maps (paste the complete https://maps.app.goo.gl/... URL)
+
+Leave googleMapsUrl empty until the location is confirmed. The map button stays hidden until a link is added.
